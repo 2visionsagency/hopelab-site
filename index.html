@@ -113,7 +113,7 @@ section.vue{display:none}section.vue.on{display:block}
 .carte .btn{text-align:center;font-size:16px}
 .bienvenue{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center}
 .lecteur{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 30% 30%,rgba(255,168,38,.35),transparent 60%),linear-gradient(160deg,#1b0f05,#070505);border:1.5px solid #2c2c31;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.lecteur video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.lecteur video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .lecteur .play{width:76px;height:76px;border-radius:50%;background:var(--jaune);color:var(--noir);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 0 10px rgba(255,210,31,.18)}
 .lecteur .bientot{position:absolute;bottom:14px;left:14px;font-size:12px;font-weight:800;background:rgba(0,0,0,.6);padding:5px 10px;border-radius:4px;letter-spacing:.04em;text-transform:uppercase}
 .preuve{display:none;align-items:center;gap:10px;margin:22px auto 0;padding:9px 16px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,210,31,.5);font-weight:700;font-size:14px;position:relative;width:fit-content}
@@ -460,10 +460,10 @@ addEventListener("hashchange",route);route();
 
 const $=s=>document.querySelector(s);
 /* ===== À REMPLIR PAR HOPE ===== */
-const VIDEO_BIENVENUE="";   // lien de la vidéo de bienvenue (ex : "videos/bienvenue.mp4")
+const VIDEO_BIENVENUE="videos/bienvenue.mp4";   // lien de la vidéo de bienvenue (ex : "videos/bienvenue.mp4")
 const ELEVES_INSCRITS=0;    // nombre RÉEL d'élèves inscrits (s'affiche dès qu'il est > 0)
 /* ============================== */
-if(VIDEO_BIENVENUE){const l=$("#lecteurBienvenue");l.innerHTML=`<video src="${VIDEO_BIENVENUE}" controls playsinline preload="metadata"></video>`;}
+if(VIDEO_BIENVENUE){const l=$("#lecteurBienvenue");l.innerHTML=`<video src="${VIDEO_BIENVENUE}" poster="videos/bienvenue.jpg" controls playsinline preload="metadata"></video>`;}
 if(ELEVES_INSCRITS>0)document.querySelectorAll("[data-preuve]").forEach(e=>{e.querySelector("span").textContent=`${ELEVES_INSCRITS.toLocaleString("fr-FR")} élève${ELEVES_INSCRITS>1?"s ont":" a"} déjà rejoint HopeLab`;e.classList.add("on");});
 const FORMATS={ligne:["Pack modules vidéo","IA · Montage · Cadrage · iPhone","500 €"],presentiel:["Formation en présentiel","Avec Hope · date fixée ensemble","800 €"]};
 function majFormat(){const f=(document.querySelector("input[name=format]:checked")||{}).value||"ligne";const[n,d,p]=FORMATS[f];
