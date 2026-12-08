@@ -460,7 +460,7 @@ addEventListener("hashchange",route);route();
 
 const $=s=>document.querySelector(s);
 /* ===== À REMPLIR PAR HOPE ===== */
-const VIDEO_BIENVENUE="videos/bienvenue.mp4";   // lien de la vidéo de bienvenue (ex : "videos/bienvenue.mp4")
+const VIDEO_BIENVENUE="videos/bienvenue.mp4?v=2";   // lien de la vidéo de bienvenue (ex : "videos/bienvenue.mp4")
 const ELEVES_INSCRITS=0;    // nombre RÉEL d'élèves inscrits (s'affiche dès qu'il est > 0)
 /* ============================== */
 if(VIDEO_BIENVENUE){const l=$("#lecteurBienvenue");l.innerHTML=`<video src="${VIDEO_BIENVENUE}" poster="videos/bienvenue.jpg" controls playsinline preload="metadata"></video>`;}
